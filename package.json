@@ -1,0 +1,32 @@
+{
+    "license": "ISC",
+    "bin": {"my-mcp-server-2": "jdeploy-bundle/jdeploy.js"},
+    "name": "my-mcp-server-2",
+    "description": "A Quarkus MCP server deployed using jDeploy",
+    "files": ["jdeploy-bundle"],
+    "main": "index.js",
+    "preferGlobal": true,
+    "scripts": {"test": "echo \"Error: no test specified\" && exit 1"},
+    "version": "1.0.0",
+    "jdeploy": {
+        "fallbackToUniversal": false,
+        "generateLegacyBundles": false,
+        "publishTargets": [],
+        "javaVersion": "21",
+        "jar": "build/my-mcp-server-2-1.0.0-SNAPSHOT-runner.jar",
+        "title": "My MCP Server",
+        "downloadPage": {"platforms": ["default"]},
+        "platformBundlesEnabled": false,
+        "ai": {"mcp": {"command": "my-mcp-server-2"}},
+        "commands": {"my-mcp-server-2": {
+            "description": "My MCP Server MCP server"
+        }}
+    },
+    "dependencies": {
+        "command-exists-promise": "^2.0.2",
+        "node-fetch": "2.6.7",
+        "tar": "^4.4.8",
+        "yauzl": "^2.10.0",
+        "shelljs": "^0.8.4"
+    }
+}
